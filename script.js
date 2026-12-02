@@ -176,11 +176,44 @@ document.addEventListener('DOMContentLoaded', () => {
 /* ==========================================================================
    0. ANIMATED WEDDING ENVELOPE OPENING
    ========================================================================== */
+function launchPetalShower(container) {
+  if (!container) return;
+  const palette = ['#F2AE00', '#F25C05', '#8B2635', '#FFF8EC', '#E6CB8B'];
+  const petalCount = 26;
+  const fragment = document.createDocumentFragment();
+
+  for (let i = 0; i < petalCount; i += 1) {
+    const petal = document.createElement('span');
+    petal.className = 'wedding-petal';
+    const angleSpread = (Math.random() - 0.5) * 280;
+    const dropY = 120 + Math.random() * 240;
+    const startOffset = (Math.random() - 0.5) * 18;
+
+    petal.style.setProperty('--petal-x', `${50 + startOffset}%`);
+    petal.style.setProperty('--petal-y', `${46 + (Math.random() - 0.5) * 8}%`);
+    petal.style.setProperty('--petal-dx', `${angleSpread.toFixed(0)}px`);
+    petal.style.setProperty('--petal-dy', `${(i % 3 === 0 ? -dropY * 0.55 : dropY).toFixed(0)}px`);
+    petal.style.setProperty('--petal-rot', `${Math.round((Math.random() - 0.5) * 520)}deg`);
+    petal.style.setProperty('--petal-size', `${(9 + Math.random() * 7).toFixed(1)}px`);
+    petal.style.setProperty('--petal-dur', `${(1.35 + Math.random() * 0.75).toFixed(2)}s`);
+    petal.style.setProperty('--petal-delay', `${(Math.random() * 0.25).toFixed(2)}s`);
+    petal.style.setProperty('--petal-color', palette[i % palette.length]);
+    fragment.appendChild(petal);
+  }
+
+  container.textContent = '';
+  container.appendChild(fragment);
+}
+
 function initEnvelopeOpening(musicController) {
   const overlay = document.getElementById('envelope-overlay');
   const openBtn = document.getElementById('envelope-open-btn');
+  const petalLayer = document.getElementById('envelope-petal-layer');
 
-  if (!overlay || !openBtn) return;
+  if (!overlay || !openBtn) {
+    document.body.classList.add('hero-revealed');
+    return;
+  }
 
   let opened = false;
   document.body.classList.add('envelope-locked');
@@ -194,6 +227,8 @@ function initEnvelopeOpening(musicController) {
   function finishOpening() {
     overlay.hidden = true;
     document.body.classList.remove('envelope-locked');
+    document.body.classList.add('hero-revealed');
+    if (petalLayer) petalLayer.textContent = '';
     const heroBtn = document.getElementById('open-invitation-btn');
     if (heroBtn && typeof heroBtn.focus === 'function') {
       heroBtn.focus({ preventScroll: true });
@@ -215,14 +250,16 @@ function initEnvelopeOpening(musicController) {
     }
 
     overlay.classList.add('is-opening');
+    launchPetalShower(petalLayer);
 
     window.setTimeout(() => {
       overlay.classList.add('is-opened');
-    }, 850);
+      document.body.classList.add('hero-revealed');
+    }, 1150);
 
     window.setTimeout(() => {
       finishOpening();
-    }, 1500);
+    }, 1850);
   });
 }
 
