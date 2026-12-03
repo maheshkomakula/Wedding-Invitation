@@ -49,6 +49,7 @@ const WEDDING_CONFIG = {
     {
       id: 'haldi',
       name: 'Haldi Ceremony',
+      tag: 'Auspicious Ritual',
       enabled: true,
       date: '[Haldi Date]',
       time: '[Haldi Time]',
@@ -58,6 +59,7 @@ const WEDDING_CONFIG = {
     {
       id: 'wedding',
       name: 'Wedding Ceremony',
+      tag: 'Sacred Muhurtham',
       enabled: true,
       date: '[Wedding Date]',
       time: '[Muhurtham Time]',
@@ -67,6 +69,7 @@ const WEDDING_CONFIG = {
     {
       id: 'reception',
       name: 'Reception',
+      tag: 'Grand Celebration',
       enabled: true,
       date: '[Reception Date]',
       time: '[Reception Time]',
@@ -169,6 +172,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initWhatsAppShare();
   const musicController = initMusicPlayer();
   initEnvelopeOpening(musicController);
+  initHeroLetterExtraction();
+  initCurtainUnfold();
   initNavigation();
   initScrollReveal();
 });
@@ -264,6 +269,225 @@ function initEnvelopeOpening(musicController) {
 }
 
 /* ==========================================================================
+   0A. EXTRACT V & S FROM COUPLE NAMES TO FORM MONOGRAM LOGO
+   ========================================================================== */
+function initHeroLetterExtraction() {
+  const namesHeading = document.querySelector('.hero-names');
+  const monogramDivider = document.querySelector('.hero-monogram-divider');
+  const monogramSlot = document.querySelector('.hero-monogram-slot');
+  if (!namesHeading || !monogramDivider || !monogramSlot) return;
+
+  const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let extracted = false;
+  let fallbackTimer = null;
+
+  function triggerExtraction() {
+    if (extracted) return;
+    extracted = true;
+    if (fallbackTimer) {
+      window.clearTimeout(fallbackTimer);
+      fallbackTimer = null;
+    }
+
+    const initV = namesHeading.querySelector('.init-v');
+    const initS = namesHeading.querySelector('.init-s');
+
+    if (initV && initS) {
+      const slotRect = monogramSlot.getBoundingClientRect();
+      const vRect = initV.getBoundingClientRect();
+      const sRect = initS.getBoundingClientRect();
+
+      if (slotRect.width > 0 && vRect.width > 0 && sRect.width > 0) {
+        const slotCx = slotRect.left + slotRect.width / 2;
+        const slotCy = slotRect.top + slotRect.height / 2;
+        const dxV = (vRect.left + vRect.width / 2) - slotCx;
+        const dyV = (vRect.top + vRect.height / 2) - slotCy;
+        const dxS = (sRect.left + sRect.width / 2) - slotCx;
+        const dyS = (sRect.top + sRect.height / 2) - slotCy;
+
+        monogramDivider.style.setProperty('--extract-vx', `${dxV.toFixed(1)}px`);
+        monogramDivider.style.setProperty('--extract-vy', `${dyV.toFixed(1)}px`);
+        monogramDivider.style.setProperty('--extract-sx', `${dxS.toFixed(1)}px`);
+        monogramDivider.style.setProperty('--extract-sy', `${dyS.toFixed(1)}px`);
+      }
+    }
+
+    document.body.classList.add('is-logo-forming');
+  }
+
+  if (prefersReducedMotion) {
+    document.body.classList.add('is-logo-forming');
+    return;
+  }
+
+  namesHeading.addEventListener('animationend', (event) => {
+    if (event.animationName === 'heroNameExpand') {
+      triggerExtraction();
+    }
+  });
+
+  function armFallbackIfRevealed() {
+    if (extracted || fallbackTimer) return;
+    if (
+      document.body.classList.contains('hero-revealed') ||
+      !document.body.classList.contains('envelope-locked')
+    ) {
+      fallbackTimer = window.setTimeout(triggerExtraction, 3850);
+    }
+  }
+
+  if ('MutationObserver' in window) {
+    const observer = new MutationObserver(() => {
+      armFallbackIfRevealed();
+      if (extracted) observer.disconnect();
+    });
+    observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  armFallbackIfRevealed();
+}
+
+/* ==========================================================================
+   0B. SILK CURTAINS UNVEIL & POST-UNFOLD PETAL RAIN
+   ========================================================================== */
+function launchCurtainPetalRain(container) {
+  if (!container) return;
+  const palette = ['#F2AE00', '#F25C05', '#8B2635', '#FFF8EC', '#E6CB8B'];
+  const petalCount = 34;
+  const fragment = document.createDocumentFragment();
+
+  for (let i = 0; i < petalCount; i += 1) {
+    const petal = document.createElement('span');
+    petal.className = 'curtain-petal';
+    const xPos = 3 + ((i * 29 + Math.random() * 11) % 94);
+    const drift = (Math.random() - 0.5) * 140;
+
+    petal.style.setProperty('--rain-x', `${xPos.toFixed(1)}%`);
+    petal.style.setProperty('--rain-drift', `${drift.toFixed(0)}px`);
+    petal.style.setProperty('--rain-rot', `${Math.round((Math.random() - 0.5) * 640)}deg`);
+    petal.style.setProperty('--rain-size', `${(10 + Math.random() * 7).toFixed(1)}px`);
+    petal.style.setProperty('--rain-dur', `${(2.4 + Math.random() * 1.25).toFixed(2)}s`);
+    petal.style.setProperty('--rain-delay', `${(Math.random() * 0.65).toFixed(2)}s`);
+    petal.style.setProperty('--rain-color', palette[i % palette.length]);
+    fragment.appendChild(petal);
+  }
+
+  container.textContent = '';
+  container.appendChild(fragment);
+}
+
+function initCurtainUnfold() {
+  const unfoldWrap = document.getElementById('invitation-unfold-wrap');
+  const openBtn = document.getElementById('open-invitation-btn');
+  const curtainStage = document.getElementById('curtain-stage');
+  const petalLayer = document.getElementById('curtain-petal-layer');
+
+  if (!unfoldWrap || !openBtn) return;
+
+  let unfolded = false;
+  let isAnimating = false;
+  document.body.classList.add('invitation-locked');
+
+  const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function revealImmediately(targetSelector) {
+    unfolded = true;
+    unfoldWrap.hidden = false;
+    document.body.classList.remove('invitation-locked');
+    const targetEl = document.querySelector(targetSelector || '#invitation');
+    if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+      targetEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+
+  function triggerCurtainUnfold(targetSelector) {
+    if (unfolded) {
+      revealImmediately(targetSelector);
+      return;
+    }
+    if (isAnimating) return;
+
+    if (prefersReducedMotion || !curtainStage) {
+      revealImmediately(targetSelector);
+      return;
+    }
+
+    isAnimating = true;
+    curtainStage.hidden = false;
+    curtainStage.classList.remove('is-parting', 'is-active');
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        curtainStage.classList.add('is-active');
+      });
+    });
+
+    // Step 1 (while closed curtains cover screen): unfold DOM & position at target
+    window.setTimeout(() => {
+      unfoldWrap.hidden = false;
+      document.body.classList.remove('invitation-locked');
+      unfoldWrap.classList.add('is-unfolding');
+
+      const targetEl = document.querySelector(targetSelector || '#invitation');
+      if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+        targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+    }, 340);
+
+    // Step 2: Curtains part slowly left & right to unfold the invitation
+    window.setTimeout(() => {
+      curtainStage.classList.add('is-parting');
+    }, 450);
+
+    // Step 3: AFTER curtains finish unfolding, shower falling petals
+    window.setTimeout(() => {
+      launchCurtainPetalRain(petalLayer);
+    }, 2500);
+
+    // Step 4: Clean up curtain overlay
+    window.setTimeout(() => {
+      curtainStage.hidden = true;
+      curtainStage.classList.remove('is-active', 'is-parting');
+      unfolded = true;
+      isAnimating = false;
+    }, 2850);
+
+    // Clear finished petals gently after rain finishes
+    window.setTimeout(() => {
+      if (petalLayer) petalLayer.textContent = '';
+    }, 6800);
+  }
+
+  openBtn.addEventListener('click', (event) => {
+    event.preventDefault();
+    triggerCurtainUnfold('#invitation');
+  });
+
+  // Ensure clicking any locked section link in the header also unfolds curtains cleanly
+  document.querySelectorAll('.nav-link[href^="#"]').forEach((link) => {
+    const href = link.getAttribute('href');
+    if (!href || href === '#home') return;
+    link.addEventListener('click', (event) => {
+      if (!unfolded) {
+        event.preventDefault();
+        triggerCurtainUnfold(href);
+      }
+    });
+  });
+
+  // Unlock if the page opens directly to a deep-link hash inside the invitation
+  const initialHash = window.location.hash;
+  if (initialHash && initialHash !== '#home' && document.querySelector(initialHash)) {
+    revealImmediately(initialHash);
+  }
+}
+
+/* ==========================================================================
    1. POPULATE TEXT & META FROM WEDDING_CONFIG
    ========================================================================== */
 function applyWeddingConfig() {
@@ -288,8 +512,18 @@ function applyWeddingConfig() {
 
   document.querySelectorAll('[data-config]').forEach((el) => {
     const key = el.getAttribute('data-config');
-    if (key && Object.prototype.hasOwnProperty.call(valueMap, key)) {
-      el.textContent = valueMap[key];
+    if (!key || !Object.prototype.hasOwnProperty.call(valueMap, key)) return;
+    const val = String(valueMap[key]);
+    if (el.classList.contains('hero-split-name') && val.length > 0) {
+      const initSpan = document.createElement('span');
+      initSpan.className = key === 'brideName' ? 'name-init init-v' : 'name-init init-s';
+      initSpan.textContent = val.charAt(0);
+      const restSpan = document.createElement('span');
+      restSpan.className = 'name-rest';
+      restSpan.textContent = val.slice(1);
+      el.replaceChildren(initSpan, restSpan);
+    } else {
+      el.textContent = val;
     }
   });
 
@@ -430,7 +664,7 @@ function renderEvents() {
 
   activeEvents.forEach((evt) => {
     const card = document.createElement('article');
-    card.className = 'event-card reveal';
+    card.className = evt.id === 'wedding' ? 'event-card event-card-featured reveal' : 'event-card reveal';
 
     const iconWrap = document.createElement('div');
     iconWrap.className = 'event-icon-wrap';
@@ -465,7 +699,14 @@ function renderEvents() {
       list.appendChild(li);
     });
 
-    card.append(iconWrap, title, list);
+    if (evt.tag && evt.tag.trim() !== '') {
+      const tagBadge = document.createElement('span');
+      tagBadge.className = 'event-tag';
+      tagBadge.textContent = evt.tag;
+      card.append(iconWrap, tagBadge, title, list);
+    } else {
+      card.append(iconWrap, title, list);
+    }
     fragment.appendChild(card);
   });
 
@@ -477,7 +718,6 @@ function renderEvents() {
    ========================================================================== */
 function initVenueAndMaps() {
   const directionsBtn = document.getElementById('get-directions-btn');
-  const mapIframe = document.getElementById('venue-map-iframe');
 
   const rawQuery = (WEDDING_CONFIG.googleMapsQuery || '').trim();
   const fallbackQuery = `${WEDDING_CONFIG.venueName}, ${WEDDING_CONFIG.venueAddress}, ${WEDDING_CONFIG.venueCityState}`;
@@ -494,13 +734,6 @@ function initVenueAndMaps() {
 
   if (directionsBtn) {
     directionsBtn.href = mapsDirectionsUrl;
-  }
-
-  if (mapIframe) {
-    const embedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(
-      cleanSearchQuery
-    )}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
-    mapIframe.src = embedSrc;
   }
 }
 

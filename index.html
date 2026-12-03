@@ -28,6 +28,66 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Shared Combined V & S Wedding Monogram Logo Definition -->
+  <svg class="vs-logo-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <linearGradient id="vsGoldGrad" x1="20%" y1="10%" x2="85%" y2="90%">
+        <stop offset="0%" stop-color="#E6CB8B"/>
+        <stop offset="48%" stop-color="#C9A45C"/>
+        <stop offset="100%" stop-color="#8F6B24"/>
+      </linearGradient>
+      <linearGradient id="vsMaroonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#8B2635"/>
+        <stop offset="55%" stop-color="#741F2B"/>
+        <stop offset="100%" stop-color="#4A0F18"/>
+      </linearGradient>
+      <g id="vs-letter-v">
+        <path
+          d="M27 37 H40 M80 37 H93"
+          stroke="url(#vsMaroonGrad)"
+          stroke-width="2.8"
+          stroke-linecap="round"
+        />
+        <path
+          d="M33.5 37 L60 88 L86.5 37"
+          stroke="url(#vsMaroonGrad)"
+          stroke-width="7.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+      <g id="vs-letter-s">
+        <path
+          d="M73 41 C68 35.5 52 35.5 47 42 C42.5 48 48 54.5 60 58.5 C72 62.5 77.5 69 72.5 76.5 C67.5 83.5 50.5 83.5 45.5 77"
+          stroke="#FFF8EC"
+          stroke-width="11"
+          stroke-linecap="round"
+        />
+        <path
+          d="M73 41 C68 35.5 52 35.5 47 42 C42.5 48 48 54.5 60 58.5 C72 62.5 77.5 69 72.5 76.5 C67.5 83.5 50.5 83.5 45.5 77"
+          stroke="url(#vsGoldGrad)"
+          stroke-width="6.2"
+          stroke-linecap="round"
+        />
+        <circle cx="73" cy="41.5" r="2.6" fill="#9E7B36"/>
+        <circle cx="45.5" cy="77" r="2.6" fill="#9E7B36"/>
+      </g>
+      <g id="vs-crest-emblem">
+        <circle cx="60" cy="60" r="55" fill="#FFF8EC" stroke="url(#vsGoldGrad)" stroke-width="2.2"/>
+        <circle cx="60" cy="60" r="49" stroke="#C9A45C" stroke-width="1.3" stroke-dasharray="2.5 4.2"/>
+        <circle cx="60" cy="60" r="43.5" stroke="#741F2B" stroke-width="1.1" opacity="0.72"/>
+        <path d="M60 3.5 C57.5 8 57.5 11.5 60 15 C62.5 11.5 62.5 8 60 3.5 Z" fill="#8B2635"/>
+        <path d="M60 15 C55 13 52 10 51 6.5 C55 7.5 58 10.5 60 15 Z" fill="#C9A45C"/>
+        <path d="M60 15 C65 13 68 10 69 6.5 C65 7.5 62 10.5 60 15 Z" fill="#C9A45C"/>
+        <circle cx="60" cy="109" r="2.2" fill="#8B2635"/>
+        <circle cx="11" cy="60" r="2" fill="#C9A45C"/>
+        <circle cx="109" cy="60" r="2" fill="#C9A45C"/>
+        <use href="#vs-letter-v"/>
+        <use href="#vs-letter-s"/>
+      </g>
+    </defs>
+  </svg>
+
   <!-- =====================================================
        0. ANIMATED WEDDING ENVELOPE OPENING
   ====================================================== -->
@@ -185,6 +245,11 @@
       <div class="envelope-petal-layer" id="envelope-petal-layer" aria-hidden="true"></div>
 
       <div class="envelope-stage">
+        <img
+          src="assets/photos/photo_2-clean.png"
+          alt="Sacred Shanku, Thirunamam, and Sudarshana Chakra emblem"
+          class="envelope-sacred-emblem"
+        >
         <p class="envelope-auspicious" lang="te">॥ శ్రీ గణేశాయ నమః ॥</p>
         <h2 class="envelope-heading" id="envelope-title">Wedding Invitation</h2>
         <p class="envelope-subline">With the blessings of our families</p>
@@ -200,12 +265,12 @@
           >
             <span class="envelope-back" aria-hidden="true"></span>
 
-            <span class="envelope-letter">
-              <span class="envelope-letter-crest" aria-hidden="true">&#10048;</span>
-              <span class="envelope-letter-kicker" lang="te">శ్రీ రస్తు &bull; శుభమస్తు</span>
+            <span class="envelope-letter envelope-ganesh-card">
+              <span class="envelope-ganesh-halo" aria-hidden="true">
+                <img src="assets/photos/ganesh-crest.png" alt="">
+              </span>
+              <span class="envelope-letter-kicker" lang="te">॥ శ్రీ గణేశాయ నమః ॥</span>
               <span class="envelope-letter-names" data-config="coupleNames">Vyshnavi &amp; Sridhar Swamy</span>
-              <span class="envelope-letter-sub">Cordially Invite You</span>
-              <span class="envelope-letter-date" data-config="weddingDateDisplay">[Wedding Date]</span>
             </span>
 
             <span class="envelope-pocket" aria-hidden="true">
@@ -357,42 +422,77 @@
 
       <!-- Top Traditional Telugu Mamidi Toranam (Mango Leaves & Marigold Garland) -->
       <div class="hero-toran" aria-hidden="true">
-        <svg viewBox="0 0 1200 100" preserveAspectRatio="none" fill="none">
-          <path d="M0 0 H1200 V16 C1100 54 1000 54 900 16 C800 54 700 54 600 16 C500 54 400 54 300 16 C200 54 100 54 0 16 Z" fill="rgba(82,19,28,0.85)"/>
-          <path d="M0 16 C100 54 200 54 300 16 C400 54 500 54 600 16 C700 54 800 54 900 16 C1000 54 1100 54 1200 16" stroke="#C9A45C" stroke-width="2.2"/>
-          <!-- Hanging Mango Leaves (Mamidi Akulu) -->
-          <g fill="#2F6637" stroke="#E6CB8B" stroke-width="0.6">
-            <path d="M75 30 Q66 56 75 74 Q84 56 75 30 Z"/>
-            <path d="M150 42 Q140 70 150 90 Q160 70 150 42 Z"/>
-            <path d="M225 30 Q216 56 225 74 Q234 56 225 30 Z"/>
-            <path d="M375 30 Q366 56 375 74 Q384 56 375 30 Z"/>
-            <path d="M450 42 Q440 70 450 90 Q460 70 450 42 Z"/>
-            <path d="M525 30 Q516 56 525 74 Q534 56 525 30 Z"/>
-            <path d="M675 30 Q666 56 675 74 Q684 56 675 30 Z"/>
-            <path d="M750 42 Q740 70 750 90 Q760 70 750 42 Z"/>
-            <path d="M825 30 Q816 56 825 74 Q834 56 825 30 Z"/>
-            <path d="M975 30 Q966 56 975 74 Q984 56 975 30 Z"/>
-            <path d="M1050 42 Q1040 70 1050 90 Q1060 70 1050 42 Z"/>
-            <path d="M1125 30 Q1116 56 1125 74 Q1134 56 1125 30 Z"/>
-          </g>
-          <!-- Marigold Flower Clusters (Banti Poolu) -->
-          <g fill="#E69A28" stroke="#FFF8EC" stroke-width="0.6">
-            <circle cx="150" cy="40" r="8"/>
-            <circle cx="300" cy="18" r="7"/>
-            <circle cx="450" cy="40" r="8"/>
-            <circle cx="600" cy="18" r="9" fill="#C9A45C"/>
-            <circle cx="750" cy="40" r="8"/>
-            <circle cx="900" cy="18" r="7"/>
-            <circle cx="1050" cy="40" r="8"/>
-          </g>
-          <!-- Sacred Vermilion Dots -->
-          <g fill="#C83E4D">
-            <circle cx="150" cy="40" r="2.6"/>
-            <circle cx="450" cy="40" r="2.6"/>
-            <circle cx="600" cy="18" r="3"/>
-            <circle cx="750" cy="40" r="2.6"/>
-            <circle cx="1050" cy="40" r="2.6"/>
-          </g>
+        <svg viewBox="0 0 1200 112" preserveAspectRatio="none" fill="none">
+          <defs>
+            <g id="toran-marigold-gold">
+              <circle cx="0" cy="0" r="10.5" fill="#F2AE00"/>
+              <circle cx="-4" cy="-3.5" r="5" fill="#FFD43B"/>
+              <circle cx="4" cy="-3.5" r="5" fill="#FFD43B"/>
+              <circle cx="0" cy="4" r="5" fill="#E09400"/>
+              <circle cx="0" cy="0" r="3" fill="#FFF2A6"/>
+            </g>
+            <g id="toran-marigold-saffron">
+              <circle cx="0" cy="0" r="10.5" fill="#F25C05"/>
+              <circle cx="-4" cy="-3.5" r="5" fill="#FF8524"/>
+              <circle cx="4" cy="-3.5" r="5" fill="#FF8524"/>
+              <circle cx="0" cy="4" r="5" fill="#D94800"/>
+              <circle cx="0" cy="0" r="3" fill="#FFB347"/>
+            </g>
+            <g id="toran-mango-pair">
+              <path d="M0 0 C-8 12 -11 24 -7 33 C-2 23 0 12 0 0 Z" fill="#2E7D14" stroke="#E6CB8B" stroke-width="0.5"/>
+              <path d="M0 0 C8 12 11 24 7 33 C2 23 0 12 0 0 Z" fill="#2E7D14" stroke="#E6CB8B" stroke-width="0.5"/>
+              <path d="M0 0 C-4 14 -4 27 0 38 C4 27 4 14 0 0 Z" fill="#3E9C1E" stroke="#E6CB8B" stroke-width="0.5"/>
+            </g>
+          </defs>
+          <!-- Deep Maroon Backdrop Banner -->
+          <path d="M0 0 H1200 V18 C1100 58 1000 58 900 18 C800 58 700 58 600 18 C500 58 400 58 300 18 C200 58 100 58 0 18 Z" fill="rgba(72,14,22,0.9)"/>
+          <path d="M0 18 C100 58 200 58 300 18 C400 58 500 58 600 18 C700 58 800 58 900 18 C1000 58 1100 58 1200 18" stroke="#E6CB8B" stroke-width="2.4"/>
+          <path d="M0 11 C100 48 200 48 300 11 C400 48 500 48 600 11 C700 48 800 48 900 11 C1000 48 1100 48 1200 11" stroke="#C9A45C" stroke-width="1" stroke-dasharray="4 5" opacity="0.75"/>
+          <!-- Hanging Mango Leaf Clusters -->
+          <use href="#toran-mango-pair" x="75" y="34"/>
+          <use href="#toran-mango-pair" x="150" y="48"/>
+          <use href="#toran-mango-pair" x="225" y="34"/>
+          <use href="#toran-mango-pair" x="375" y="34"/>
+          <use href="#toran-mango-pair" x="450" y="48"/>
+          <use href="#toran-mango-pair" x="525" y="34"/>
+          <use href="#toran-mango-pair" x="675" y="34"/>
+          <use href="#toran-mango-pair" x="750" y="48"/>
+          <use href="#toran-mango-pair" x="825" y="34"/>
+          <use href="#toran-mango-pair" x="975" y="34"/>
+          <use href="#toran-mango-pair" x="1050" y="48"/>
+          <use href="#toran-mango-pair" x="1125" y="34"/>
+          <!-- Lush Alternating Marigold Blooms -->
+          <use href="#toran-marigold-gold" x="40" y="25"/>
+          <use href="#toran-marigold-saffron" x="75" y="34"/>
+          <use href="#toran-marigold-gold" x="112" y="43"/>
+          <use href="#toran-marigold-saffron" x="150" y="47"/>
+          <use href="#toran-marigold-gold" x="188" y="43"/>
+          <use href="#toran-marigold-saffron" x="225" y="34"/>
+          <use href="#toran-marigold-gold" x="262" y="25"/>
+          <use href="#toran-marigold-saffron" x="300" y="18"/>
+          <use href="#toran-marigold-gold" x="338" y="25"/>
+          <use href="#toran-marigold-saffron" x="375" y="34"/>
+          <use href="#toran-marigold-gold" x="412" y="43"/>
+          <use href="#toran-marigold-saffron" x="450" y="47"/>
+          <use href="#toran-marigold-gold" x="488" y="43"/>
+          <use href="#toran-marigold-saffron" x="525" y="34"/>
+          <use href="#toran-marigold-gold" x="562" y="25"/>
+          <use href="#toran-marigold-saffron" x="600" y="18"/>
+          <use href="#toran-marigold-gold" x="638" y="25"/>
+          <use href="#toran-marigold-saffron" x="675" y="34"/>
+          <use href="#toran-marigold-gold" x="712" y="43"/>
+          <use href="#toran-marigold-saffron" x="750" y="47"/>
+          <use href="#toran-marigold-gold" x="788" y="43"/>
+          <use href="#toran-marigold-saffron" x="825" y="34"/>
+          <use href="#toran-marigold-gold" x="862" y="25"/>
+          <use href="#toran-marigold-saffron" x="900" y="18"/>
+          <use href="#toran-marigold-gold" x="938" y="25"/>
+          <use href="#toran-marigold-saffron" x="975" y="34"/>
+          <use href="#toran-marigold-gold" x="1012" y="43"/>
+          <use href="#toran-marigold-saffron" x="1050" y="47"/>
+          <use href="#toran-marigold-gold" x="1088" y="43"/>
+          <use href="#toran-marigold-saffron" x="1125" y="34"/>
+          <use href="#toran-marigold-gold" x="1160" y="25"/>
         </svg>
       </div>
 
@@ -423,7 +523,7 @@
           <span class="corner-ornament corner-br" aria-hidden="true"></span>
 
           <!-- Auspicious Telugu Purna Kumbham (Kalash with Coconut & Mango Leaves) -->
-          <div class="hero-emblem hero-animate" style="--delay: 0.1s" aria-hidden="true">
+          <div class="hero-emblem hero-animate" style="--delay: 0.85s" aria-hidden="true">
             <svg viewBox="0 0 88 74" width="76" height="64" fill="none">
               <!-- Mango Leaves -->
               <path d="M44 5C39 14 39 22 44 29C49 22 49 14 44 5Z" fill="#3B7A47" stroke="#9E7B36" stroke-width="0.9"/>
@@ -444,35 +544,53 @@
             </svg>
           </div>
 
-          <p class="hero-invocation hero-animate" style="--delay: 0.2s" lang="te">
+          <p class="hero-invocation hero-animate" style="--delay: 1.05s" lang="te">
             ॥ శ్రీ గణేశాయ నమః ॥
           </p>
 
-          <p class="hero-subtitle hero-animate" style="--delay: 0.35s">
+          <p class="hero-subtitle hero-animate" style="--delay: 1.2s">
             Together with our families
           </p>
 
-          <h1 class="hero-names hero-animate" style="--delay: 0.5s">
-            <span class="hero-name" data-config="brideName">Vyshnavi</span>
+          <h1 class="hero-names hero-animate hero-names-reveal" style="--delay: 0.15s">
+            <span class="hero-name hero-split-name" data-config="brideName"><span class="name-init init-v">V</span><span class="name-rest">yshnavi</span></span>
             <span class="hero-ampersand" aria-label="and">&amp;</span>
-            <span class="hero-name" data-config="groomName">Sridhar Swamy</span>
+            <span class="hero-name hero-split-name" data-config="groomName"><span class="name-init init-s">S</span><span class="name-rest">ridhar Swamy</span></span>
           </h1>
 
-          <div class="ornate-divider hero-animate" style="--delay: 0.62s" aria-hidden="true">
-            <span class="divider-line"></span>
-            <span class="divider-lotus">&#10048;</span>
-            <span class="divider-line"></span>
+          <div class="ornate-divider hero-monogram-divider" aria-hidden="true">
+            <span class="divider-line hero-animate" style="--delay: 5.2s"></span>
+            <span class="hero-monogram-slot">
+              <span class="hero-vs-fly">
+                <span class="hero-fly-letter hero-fly-v">
+                  <svg viewBox="0 0 120 120" width="84" height="84" fill="none">
+                    <use href="#vs-letter-v"/>
+                  </svg>
+                </span>
+                <span class="hero-fly-letter hero-fly-s">
+                  <svg viewBox="0 0 120 120" width="84" height="84" fill="none">
+                    <use href="#vs-letter-s"/>
+                  </svg>
+                </span>
+              </span>
+              <span class="hero-monogram-logo">
+                <svg viewBox="0 0 120 120" width="84" height="84" fill="none">
+                  <use href="#vs-crest-emblem"/>
+                </svg>
+              </span>
+            </span>
+            <span class="divider-line hero-animate" style="--delay: 5.2s"></span>
           </div>
 
-          <p class="hero-invite-line hero-animate" style="--delay: 0.72s">
+          <p class="hero-invite-line hero-animate" style="--delay: 5.35s">
             Joyfully invite you to celebrate their wedding.
           </p>
 
-          <p class="hero-date-pill hero-animate" style="--delay: 0.85s">
+          <p class="hero-date-pill hero-animate" style="--delay: 5.5s">
             <span class="hero-date-text" data-config="weddingDateDisplay">[Wedding Date]</span>
           </p>
 
-          <div class="hero-actions hero-animate" style="--delay: 0.98s">
+          <div class="hero-actions hero-animate" style="--delay: 5.65s">
             <a href="#invitation" class="btn btn-gold" id="open-invitation-btn">
               <span>Open Invitation</span>
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -484,6 +602,7 @@
       </div>
     </section>
 
+    <div class="invitation-unfold-wrap" id="invitation-unfold-wrap" hidden>
     <!-- =====================================================
          2. INVITATION SECTION
     ====================================================== -->
@@ -519,6 +638,12 @@
           <p class="invitation-submessage">
             Your presence and blessings will make our special day even more memorable.
           </p>
+
+          <img
+            src="assets/photos/photo_1-clean.png"
+            alt="Lord Venkateswara and Goddess Padmavathi blessing the couple inside a sacred Thirunamam"
+            class="invitation-divine-crest"
+          >
 
           <div class="invitation-couple-block">
             <div class="couple-person">
@@ -630,7 +755,7 @@
     </section>
 
     <!-- =====================================================
-         5. WEDDING VENUE AND GOOGLE MAPS LOCATION
+         5. WEDDING VENUE DETAILS
     ====================================================== -->
     <section class="section venue-section" id="venue" aria-labelledby="venue-heading">
       <div class="container">
@@ -689,28 +814,6 @@
               </a>
             </div>
           </article>
-
-          <div class="venue-map-card">
-            <div class="venue-map-frame">
-              <div class="venue-map-fallback" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/>
-                  <circle cx="12" cy="9.5" r="2.5"/>
-                </svg>
-                <span>Google Maps Venue Preview</span>
-              </div>
-              <iframe
-                id="venue-map-iframe"
-                title="Google Maps location for the wedding venue"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen
-              ></iframe>
-            </div>
-            <p class="venue-map-note">
-              Tap <strong>GET DIRECTIONS</strong> for turn-by-turn navigation on Google Maps.
-            </p>
-          </div>
         </div>
       </div>
     </section>
@@ -810,6 +913,7 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <!-- =====================================================
@@ -917,6 +1021,16 @@
       </button>
     </div>
   </div>
+
+  <!-- =====================================================
+       11. SILK CURTAIN UNVEIL & POST-UNFOLD PETAL RAIN
+  ====================================================== -->
+  <div class="curtain-stage" id="curtain-stage" hidden aria-hidden="true">
+    <div class="curtain-valance"></div>
+    <div class="curtain-panel curtain-panel-left"></div>
+    <div class="curtain-panel curtain-panel-right"></div>
+  </div>
+  <div class="curtain-petal-layer" id="curtain-petal-layer" aria-hidden="true"></div>
 
   <!-- Application Script -->
   <script src="script.js"></script>
